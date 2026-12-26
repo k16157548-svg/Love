@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Только для тебя</title>
+<style>
+body{margin:0;min-height:100vh;background:#2f74d0;color:#04103f;font:18px/1.6 "Courier New",monospace;display:flex;justify-content:center}
+main{max-width:560px;padding:32px 20px;text-align:center}
+h1{font-size:34px;letter-spacing:6px}
+.code{font-size:26px;font-weight:bold;word-break:break-word;border:2px dashed #04103f;padding:14px;margin:12px 0 28px}
+input,button{font:inherit;color:#04103f;background:#5b98e6;border:2px solid #04103f;padding:8px 12px;margin:4px;max-width:90%}
+input::placeholder{color:#04103f;opacity:.7}
+a{color:#04103f;font-weight:bold}
+</style>
+</head>
+<body>
+<main>
+<h1>3301</h1>
+<p id="t"></p><p id="p"></p><div class="code" id="c"></div>
+<div id="f"><input id="a" placeholder="твой ответ" autocomplete="off"><button id="b">Открыть</button></div>
+<p id="r"></p>
+</main>
+<script>
+// Здесь напиши, что она увидит в конце
+const FINAL='Все замки открыты. Ты нашла дорогу ко мне 💙';
+const S=[{"t": "Первый замок", "p": "", "c": "-.- .- -.- / .-.- / - . -... .-.- / .-.. .- ... -.- --- .-- --- / -. .- --.. -.-- .-- .- ..--", "h": 343987054}, {"t": "Второй замок", "p": "Гай Юлий Цезарь любил число, в которое начались наши отношения.", "c": "щъчёщо ыэусэ съорьэсэ щэьщвяуьбо?", "h": 287570685}, {"t": "Третий замок", "p": "Как мы называем это место?", "c": "44.638002, 39.181931", "h": 224684004}];
+const $=i=>document.getElementById(i);let n=0;
+const h=s=>[...s].reduce((r,c)=>(r*31+c.charCodeAt(0))%1000000007,7);
+function show(){const s=S[n];$('t').textContent=s.t;$('p').textContent=s.p;$('c').textContent=s.c;$('a').value='';$('r').textContent=''}
+function check(){if(h($('a').value.trim().toLowerCase().replace(/ё/g,'е'))!==S[n].h){$('r').textContent='Замок не открылся.';return}
+ if(++n<S.length)return show();$('t').textContent='';$('p').textContent=FINAL;const q=document.createElement('p');q.textContent='Когда берёшь один, то отнимай два, и найдёшь ты истинный путь.';const d=document.createElement('div');d.className='code';d.style.wordBreak='break-all';d.style.fontSize='18px';d.style.userSelect='all';d.textContent='hgitqltehplyswl:lo/kf/lmcqulucazgulbdjnezb.vvagjigv/ezaivrjotozivvfgvaqucwatzg/suDvjKagGayfao3kqQyiJhzKqq5hawpaQsckfd5yu9vevzjrnkuidxkgBfqhuvbfjpad';$('r').after(q,d);$('c').hidden=$('f').hidden=true;$('r').textContent=''}
+$('b').onclick=check;$('a').onkeydown=e=>{if(e.key==='Enter')check()};show();
+</script>
+</body>
+</html>
