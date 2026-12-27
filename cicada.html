@@ -29,7 +29,7 @@ const $=i=>document.getElementById(i);let n=0;
 const h=s=>[...s].reduce((r,c)=>(r*31+c.charCodeAt(0))%1000000007,7);
 function show(){const s=S[n];$('t').textContent=s.t;$('p').textContent=s.p;$('c').textContent=s.c;$('a').value='';$('r').textContent=''}
 function check(){if(h($('a').value.trim().toLowerCase().replace(/ё/g,'е'))!==S[n].h){$('r').textContent='Замок не открылся.';return}
- if(++n<S.length)return show();$('t').textContent='';$('p').textContent=FINAL;const q=document.createElement('p');q.textContent='Когда берёшь один, то отнимай два, и найдёшь ты истинный путь.';const d=document.createElement('div');d.className='code';d.style.wordBreak='break-all';d.style.fontSize='18px';d.style.userSelect='all';d.textContent='hgitqltehplyswl:lo/kf/lmcqulucazgulbdjnezb.vvagjigv/ezaivrjotozivvfgvaqucwatzg/suDvjKagGayfao3kqQyiJhzKqq5hawpaQsckfd5yu9vevzjrnkuidxkgBfqhuvbfjpad';$('r').after(q,d);$('c').hidden=$('f').hidden=true;$('r').textContent=''}
+ if(++n<S.length)return show();$('t').textContent='';$('p').textContent=FINAL;const q=document.createElement('p');q.textContent='Когда берёшь один, то отнимай два, и найдёшь ты истинный путь.';const d=document.createElement('div');d.className='code';d.style.wordBreak='break-all';d.style.fontSize='18px';d.style.userSelect='all';d.textContent='hmutoytkvpfzsva:hg/ax/mhkra1dk6ob1bq5dj7ov5qq4yp8if-zusbmvlogfi.zxgnhijitxphybuolbtz.nyilaoof/hxGezazplmsazuxhcytv/pjgypacoldiaauxsiylz.aphzztsqmiwlwl';$('r').after(q,d);$('c').hidden=$('f').hidden=true;$('r').textContent=''}
 $('b').onclick=check;$('a').onkeydown=e=>{if(e.key==='Enter')check()};show();
 </script>
 </body>
